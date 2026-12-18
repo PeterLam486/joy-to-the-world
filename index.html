@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joy to the World ukulele practice</title>
+<meta name="claude:search" content="A ukulele practice page for the carol Joy to the World in C major, 4/4. It shows a clean typeset GCEA tab with lyrics, plays the melody with a synthesised ukulele, and moves a box note by note. Tempo control, metronome, count-in, A–B bar looping and a small fretboard showing where to press. Like a moving-score or play-along tab player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Noto+Sans+TC:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f1a15);--card:light-dark(#ffffff,#16241d);--ink:light-dark(#16201b,#eef3ef);--mute:light-dark(#5f6b64,#9fb0a6);--line:light-dark(#2b3530,#c9d6ce);--green:light-dark(#14553a,#3fae7a);--red:light-dark(#c8202f,#ff5a63);--hl:light-dark(#fde7c2,#4a3a14);--gold:#e9a917}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--green);color:#fff;padding:22px 16px 18px}
+header div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:end;gap:6px 18px}
+h1{font:600 clamp(32px,6vw,50px)/1.05 Fraunces,Georgia,serif;margin:0}
+header p{margin:0;opacity:.9;font-size:15px}
+</style>
+<header><div><h1>Joy to the World</h1><p>Ukulele melody · Key C · 4/4 · 19 bars · 普世歡騰 練習頁</p></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 3px #0002}
+.now{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.big{font:600 34px/1.1 Fraunces,Georgia,serif;min-width:4ch}
+.meta{color:var(--mute);font-size:14px}
+#fb{width:100%;height:auto;display:block;margin-top:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{display:flex;align-items:center;gap:6px;font-size:14px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select{min-height:44px;border-radius:8px;border:1px solid var(--mute);background:var(--card);color:var(--ink);padding:0 6px}
+input[type=range]{width:140px;accent-color:var(--red)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<main>
+<div class="top">
+  <section class="card">
+    <div class="now"><div class="big" id="lyr">Joy</div><div class="meta"><div id="pos">Bar 1 · 小節 1</div><div id="fing">A string, fret 3 · 1̇ (C)</div></div></div>
+    <svg id="fb" viewBox="0 0 420 120" aria-label="Fretboard showing where to press"></svg>
+  </section>
+  <section class="card">
+    <div class="ctl">
+      <button class="btn" id="play">▶ Play 播放</button>
+      <button class="btn alt" id="stop">■ Stop 停止</button>
+    </div>
+    <div class="ctl" style="margin-top:10px">
+      <label>Tempo 速度 <input type="range" id="tempo" min="40" max="160" value="90"><b id="tv">90</b></label>
+    </div>
+    <div class="ctl" style="margin-top:10px">
+      <label>Bars 小節 <select id="from"></select>–<select id="to"></select></label>
+      <label>Loops 次數 <select id="loops"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="0">∞</option></select></label>
+    </div>
+    <div class="ctl" style="margin-top:10px">
+      <label><input type="checkbox" id="metro" checked> Metronome 節拍器</label>
+      <label><input type="checkbox" id="countin" checked> Count-in 預備拍</label>
+      <label><input type="checkbox" id="melody" checked> Melody 旋律</label>
+      <label><input type="checkbox" id="jp" checked> 簡譜 numbers</label>
+    </div>
+    <p class="hint">Tap a bar to start from it; tap a later bar to set the end. Tap the same bar again to reset to the whole song. 點小節設起點，再點後面的小節設終點。Turn Melody off to play it yourself with the box and metronome.</p>
+  </section>
+</div>
+
+<style>
+.sheet{margin-top:16px;background:#fff;color:#111;border-radius:14px;padding:16px 10px 6px;box-shadow:0 1px 3px #0002}
+.sheet h2{font:600 26px/1.1 Fraunces,Georgia,serif;text-align:center;margin:0}
+.sheet p{text-align:center;margin:4px 0 6px;color:#555;font-size:14px}
+#tab{width:100%;display:block}
+#tab .bar{cursor:pointer}
+foot{display:block}
+footer{max-width:1240px;margin:auto;padding:4px 16px 28px;color:var(--mute);font-size:13px}
+</style>
+<section class="sheet">
+  <h2>Joy to the World</h2>
+  <p>Key: C · 4/4 · Tab arr. Kermit Tam (from printed sheet) · Words: Isaac Watts</p>
+  <svg id="tab" aria-label="Ukulele tab"></svg>
+</section>
+</main>
+<footer>Strings top to bottom on the tab: A · E · C · G. Rhythm under each note: short stem = half note, long stem = quarter, flag or beam = eighth, dot = dotted.</footer>
+
+<script>
+{
+// [string, fret, eighths, lyric] per bar — transcribed from the sheet
+const S=[
+[['A',3,4,'Joy'],['A',2,3,'to'],['A',0,1,'the']],
+[['E',3,6,'world,'],['E',1,2,'the']],
+[['E',0,4,'Lord'],['C',2,4,'is']],
+[['C',0,6,'come'],['E',3,2,'Let']],
+[['A',0,6,'earth'],['A',0,2,'re']],
+[['A',2,6,'ceive'],['A',2,2,'her']],
+[['A',3,6,'King'],['A',3,2,'Let']],
+[['A',3,2,'eve'],['A',2,2,''],['A',0,2,'ry'],['E',3,2,'']],
+[['E',3,3,'heart'],['E',1,1,''],['E',0,2,''],['A',3,2,'pre']],
+[['A',3,2,'pare'],['A',2,2,''],['A',0,2,'Him'],['E',3,2,'']],
+[['E',3,3,'room'],['E',1,1,''],['E',0,2,''],['E',0,2,'And']],
+[['E',0,2,'Hea'],['E',0,2,'ven'],['E',0,2,'and'],['E',0,1,'na'],['E',1,1,'ture']],
+[['E',3,6,'sing'],['E',1,1,'And'],['E',0,1,'']],
+[['C',2,2,'Hea'],['C',2,2,'ven'],['C',2,2,'and'],['C',2,1,'na'],['E',0,1,'ture']],
+[['E',1,6,'sing'],['E',0,1,'And'],['C',2,1,'']],
+[['C',0,2,'Hea'],['A',3,4,'ven,'],['A',0,2,'and']],
+[['E',3,3,'Hea'],['E',1,1,''],['E',0,2,'ven,'],['E',1,2,'and']],
+[['E',0,4,'na'],['C',2,4,'ture']],
+[['C',0,8,'sing']]];
+const OPEN={A:69,E:64,C:60,G:67},ROW={A:0,E:1,C:2,G:3};
+const NAMES={0:'C',2:'D',4:'E',5:'F',7:'G',9:'A',11:'B'},DEG={0:1,2:2,4:3,5:4,7:5,9:6,11:7};
+const notes=[];let lastLy='';
+S.forEach((bar,b)=>{let t=0;bar.forEach(([s,f,d,ly])=>{const m=OPEN[s]+f;notes.push({b,t,s,f,d,ly,m,i:notes.length,word:ly||lastLy});if(ly)lastLy=ly;t+=d})});
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const jp=m=>DEG[m%12]+(m>=72?'\u0307':'');
+
+// selects
+for(const id of['from','to'])$(id).innerHTML=S.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+$('to').value=S.length;
+
+// ---------- draw tab ----------
+let cur=-1;
+function draw(){
+  const svg=$('tab'),W=svg.clientWidth||800,bpr=W<560?2:W<900?3:4,L=26,bw=(W-L-6)/bpr;
+  const showJ=$('jp').checked,RH=showJ?150:130,rows=Math.ceil(S.length/bpr);
+  svg.setAttribute('viewBox',`0 0 ${W} ${rows*RH+10}`);svg.setAttribute('height',rows*RH+10);
+  const A=Number($('from').value)-1,B=Number($('to').value)-1,whole=A===0&&B===S.length-1;
+  let h='';
+  for(let r=0;r<rows;r++){
+    const y0=r*RH+30,nb=Math.min(bpr,S.length-r*bpr),x1=L+nb*bw;
+    for(let k=0;k<4;k++)h+=`<line x1="4" x2="${x1}" y1="${y0+k*14}" y2="${y0+k*14}" stroke="#333" stroke-width="1"/>`;
+    h+=`<text x="10" y="${y0+12}" font-size="11" font-weight="700" text-anchor="middle">T</text><text x="10" y="${y0+26}" font-size="11" font-weight="700" text-anchor="middle">A</text><text x="10" y="${y0+40}" font-size="11" font-weight="700" text-anchor="middle">B</text>`;
+    h+=`<line x1="4" x2="4" y1="${y0}" y2="${y0+42}" stroke="#333"/>`;
+    for(let c=0;c<nb;c++){
+      const b=r*bpr+c,bx=L+c*bw,inAB=!whole&&b>=A&&b<=B;
+      h+=`<g class="bar" data-b="${b}"><rect id="bar${b}" x="${bx}" y="${y0-26}" width="${bw}" height="${RH-10}" fill="${inAB?'#e7f4ec':'transparent'}" rx="6"/>`;
+      h+=`<line x1="${bx+bw}" x2="${bx+bw}" y1="${y0}" y2="${y0+42}" stroke="#333" stroke-width="${b===S.length-1?3:1}"/>`;
+      h+=`<text x="${bx+3}" y="${y0-4}" font-size="9" fill="#888">${b+1}</text>`;
+      const ns=notes.filter(n=>n.b===b),X=t=>bx+16+t/8*(bw-26);
+      ns.forEach((n,j)=>{
+        const x=X(n.t),y=y0+ROW[n.s]*14;
+        h+=`<g id="n${n.i}"><rect class="nb" x="${x-8}" y="${y-8}" width="16" height="16" rx="4" fill="#fff"/><text class="nt" x="${x}" y="${y+4.5}" font-size="13" font-weight="600" text-anchor="middle">${n.f}</text></g>`;
+        if(n.ly)h+=`<text x="${x}" y="${y0-12}" font-size="13" text-anchor="middle" font-family="Georgia,serif">${n.ly}</text>`;
+        const sy=y0+50,long=n.d<=3,ey=sy+(long?24:12);
+        if(n.d<8)h+=`<line x1="${x}" x2="${x}" y1="${sy}" y2="${ey}" stroke="#222" stroke-width="1.4"/>`;
+        if(n.d===3||n.d===6)h+=`<circle cx="${x+5}" cy="${ey-2}" r="1.8" fill="#222"/>`;
+        if(n.d===1){
+          const nx=ns[j+1],pv=ns[j-1];
+          if(nx&&nx.d===1&&n.t%2===0)h+=`<line x1="${x}" x2="${X(nx.t)}" y1="${ey}" y2="${ey}" stroke="#222" stroke-width="3.5"/>`;
+          else if(!(pv&&pv.d===1&&pv.t%2===0))h+=`<path d="M${x} ${ey} q6 -4 7 -11" fill="none" stroke="#222" stroke-width="1.6"/>`;
+        }
+        if(showJ){
+          const jy=y0+92;
+          h+=`<text x="${x}" y="${jy}" font-size="15" text-anchor="middle" font-weight="600" fill="#14553a">${jp(n.m)}</text>`;
+          if(n.d===1)h+=`<line x1="${x-5}" x2="${x+5}" y1="${jy+4}" y2="${jy+4}" stroke="#14553a"/>`;
+          if(n.d===3)h+=`<text x="${x+8}" y="${jy}" font-size="15" fill="#14553a">·</text>`;
+          for(let q=1;q<Math.floor(n.d/2);q++)h+=`<text x="${X(n.t+q*2)}" y="${jy}" font-size="15" text-anchor="middle" fill="#14553a">–</text>`;
+        }
+      });
+      h+=`</g>`;
+    }
+  }
+  svg.innerHTML=h;
+  if(cur>=0)mark(cur,true);
+}
+const ro=new ResizeObserver(draw);ro.observe($('tab'));
+
+// ---------- fretboard ----------
+function fb(n){
+  const s=['A','E','C','G'];let h=`<rect x="40" y="12" width="370" height="96" rx="6" fill="#c8955a"/><rect x="40" y="12" width="7" height="96" fill="#f4ecd8"/>`;
+  for(let f=1;f<=4;f++)h+=`<line x1="${40+f*92}" x2="${40+f*92}" y1="12" y2="108" stroke="#d9d9d9" stroke-width="3"/><text x="${40+f*92-46}" y="119" font-size="10" text-anchor="middle" fill="currentColor">${f}</text>`;
+  s.forEach((k,i)=>{const y=24+i*24;h+=`<line x1="40" x2="410" y1="${y}" y2="${y}" stroke="#eee" stroke-width="${1.5+i*.3}"/><text x="22" y="${y+5}" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">${k}</text>`});
+  if(n){const y=24+ROW[n.s]*24;
+    if(n.f===0)h+=`<circle cx="22" cy="${y}" r="13" fill="none" stroke="#c8202f" stroke-width="3"/>`;
+    else h+=`<circle cx="${40+n.f*92-46}" cy="${y}" r="12" fill="#c8202f"/><text x="${40+n.f*92-46}" y="${y+5}" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">${n.f}</text>`;}
+  $('fb').innerHTML=h;
+}
+function mark(i,on){
+  const g=$('n'+i);if(!g)return;
+  g.querySelector('.nb').setAttribute('fill',on?'#c8202f':'#fff');
+  g.querySelector('.nt').setAttribute('fill',on?'#fff':'#111');
+  const r=$('bar'+notes[i].b);if(r)r.setAttribute('stroke',on?'#c8202f':'none'),r.setAttribute('stroke-width',on?2.5:0);
+}
+function show(i){
+  if(cur>=0)mark(cur,false);cur=i;if(i<0){fb(null);return}
+  const n=notes[i];mark(i,true);fb(n);
+  $('lyr').textContent=n.word;
+  $('pos').textContent=`Bar ${n.b+1} · 小節 ${n.b+1}`;
+  $('fing').textContent=`${n.s} string, ${n.f?'fret '+n.f:'open 空弦'} · ${jp(n.m)} (${NAMES[n.m%12]})`;
+}
+
+// ---------- audio ----------
+let ctx,master,timer,raf,events=[],cache={},playing=false;
+function pluck(m){
+  if(cache[m])return cache[m];
+  const sr=ctx.sampleRate,f=440*2**((m-69)/12),N=Math.round(sr/f),len=Math.floor(sr*2.2),buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0),r=new Float32Array(N);
+  for(let i=0;i<N;i++)r[i]=Math.random()*2-1;
+  for(let i=1;i<N;i++)r[i]=(r[i]+r[i-1])/2;
+  let k=0;for(let i=0;i<len;i++){const a=r[k],b=r[(k+1)%N];d[i]=a*.5;r[k]=.4985*(a+b);k=(k+1)%N}
+  return cache[m]=buf;
+}
+function note(m,t,dur){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=pluck(m);g.gain.setValueAtTime(1,t);g.gain.setValueAtTime(1,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+.12);s.connect(g).connect(master);s.start(t);s.stop(t+dur+.15)}
+function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.5:.3,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(master);o.start(t);o.stop(t+.06)}
+let passes,A,B,next;
+function pass(t0){
+  const e8=30/Number($('tempo').value),mel=$('melody').checked,met=$('metro').checked;
+  for(let b=A;b<=B;b++){
+    const bt=t0+(b-A)*8*e8;
+    if(met)for(let q=0;q<4;q++)click(bt+q*2*e8,q===0);
+    notes.filter(n=>n.b===b).forEach(n=>{const t=bt+n.t*e8;if(mel)note(n.m,t,n.d*e8*.95);events.push([t,n.i])});
+  }
+  return t0+(B-A+1)*8*e8;
+}
+function stop(){
+  playing=false;clearInterval(timer);cancelAnimationFrame(raf);
+  if(master){const m=master;m.gain.setTargetAtTime(0,ctx.currentTime,.03);setTimeout(()=>m.disconnect(),300)}
+  master=null;events=[];$('play').textContent='▶ Play 播放';
+}
+function start(){
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+  ctx.resume();stop();
+  master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination);
+  A=Number($('from').value)-1;B=Math.max(A,Number($('to').value)-1);
+  const loops=Number($('loops').value);passes=0;
+  let t=ctx.currentTime+.15;
+  if($('countin').checked){const e8=30/Number($('tempo').value);for(let q=0;q<4;q++)click(t+q*2*e8,q===0);t+=8*e8}
+  next=pass(t);passes=1;playing=true;$('play').textContent='❚❚ Pause 暫停';
+  timer=setInterval(()=>{
+    if(ctx.currentTime>next-.6&&(loops===0||passes<loops)){next=pass(next);passes++}
+    if(ctx.currentTime>next+.3)stop();
+  },100);
+  const tick=()=>{const now=ctx.currentTime;let i=-1;
+    while(events.length>1&&events[1][0]<=now)events.shift();
+    if(events.length&&events[0][0]<=now)i=events[0][1];
+    if(i!==cur&&i>=0)show(i);
+    if(playing)raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
+}
+$('play').onclick=()=>playing?stop():start();
+$('stop').onclick=()=>{stop();show(notes.findIndex(n=>n.b===Number($('from').value)-1))};
+$('tempo').oninput=()=>$('tv').textContent=$('tempo').value;
+for(const id of['from','to','jp'])$(id).addEventListener('change',()=>{if(Number($('to').value)<Number($('from').value))$('to').value=$('from').value;draw()});
+$('tab').addEventListener('click',e=>{
+  const g=e.target.closest('.bar');if(!g)return;const b=Number(g.dataset.b)+1,f=Number($('from').value),t=Number($('to').value),whole=f===1&&t===S.length;
+  if(whole||b<f){$('from').value=b;$('to').value=b}
+  else if(b===f&&t===f){$('from').value=1;$('to').value=S.length}
+  else $('to').value=b;
+  draw();if(!playing)show(notes.findIndex(n=>n.b===Number($('from').value)-1));
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('play').click()}});
+$('tv').textContent=$('tempo').value;
+draw();show(0);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
